@@ -1,10 +1,10 @@
-# Documentation d’architecture technique — ibCAN
+# Documentation d’architecture technique — ibLAN
 
 ## 1. Objet et périmètre
 
-ibCAN est un site de cahiers d’ateliers numériques. Les contenus publiés sont écrits en Markdown, puis transformés en site statique par MkDocs. Un moteur spécifique en Python enrichit le rendu ; du JavaScript fournit les interactions dans le navigateur.
+ibLAN est un site de livrets d’ateliers numériques. Les contenus publiés sont écrits en Markdown, puis transformés en site statique par MkDocs. Un moteur spécifique en Python enrichit le rendu ; du JavaScript fournit les interactions dans le navigateur.
 
-Le dépôt contient également ibCANWriter, un éditeur web autonome qui manipule un modèle JSON de stage et ses ressources. Il n’est pas un service serveur : son interface fonctionne dans le navigateur et l'échange de stages se fait sous forme d’archives ZIP.
+Le dépôt contient également ibLANWriter, un éditeur web autonome qui manipule un modèle JSON de stage et ses ressources. Il n’est pas un service serveur : son interface fonctionne dans le navigateur et l'échange de stages se fait sous forme d’archives ZIP.
 
 Les contenus des stages sont des données pédagogiques : leur contenu détaillé n'a pas vocation à être décrit ici.
 
@@ -24,7 +24,7 @@ Sources Markdown sous docs/
                                              │
                                              └── JavaScript / CSS dans le navigateur
 
-ibCANWriter (éditeur web)
+ibLANWriter (éditeur web)
     ZIP (content.json + ressources)
           ⇅
     Modèle JSON + IndexedDB (fichiers)
@@ -35,7 +35,7 @@ ibCANWriter (éditeur web)
 Les deux chaînes se rejoignent sur les fichiers Markdown de `docs/` :
 
 - ils constituent la source de publication.
-- ils peuvent être convertis en modèle JSON pour ibCANWriter.
+- ils peuvent être convertis en modèle JSON pour ibLANWriter.
 - un ZIP créé par le Writer peut être publié si déposé dans `writer/`.
 
 ## 3. Organisation des composants
@@ -49,12 +49,12 @@ Les deux chaînes se rejoignent sur les fichiers Markdown de `docs/` :
 | `docs/` | Stages et autres pages du site principal. |
 | `docs/index.md` | Page de listing des stages hébergés : non destinées aux lecteurs (référence interne et pour les rédacteurs) |
 | `docs/assets/` | JavaScript, CSS, bibliothèque ZIP et thèmes du site. |
-| `docs/writer/` | Interface d’édition et de prévisualisation de ibCANWriter. |
+| `docs/writer/` | Interface d’édition et de prévisualisation de ibLANWriter. |
 | `themes/` | Templates MkDocs pour le rendu normal et l’impression. |
 | `writer/export.py` | Conversion Markdown vers ZIP de stage pour édition (et génération de `pythonTransfer.js`). |
 | `writer/import.py` | Conversion des ZIP déposés dans `writer/` vers les fichiers Markdown du stage. |
 | `generate_prints.py` | Génération d'une page `print.md` par stage, à partir des sources de celui-ci. |
-| `start-ibCAN.ps1` | Préparation et lancement de l’environnement local sous Windows. |
+| `start-ibLAN.ps1` | Préparation et lancement de l’environnement local sous Windows. |
 | `.github/workflows/` | Import automatisé des ZIP et publication du site sur GitHub Pages. |
 
 ### Front-end du site
@@ -201,13 +201,13 @@ Le lecteur et le Writer utilisent des espaces distincts :
 
 | Stockage | Usage |
 |---|---|
-| `localStorage`, clés `ibCAN-*` | Données persistantes du lecteur : variables, notes, progression et préférences. |
+| `localStorage`, clés `ibLAN-*` | Données persistantes du lecteur : variables, notes, progression et préférences. |
 | `sessionStorage` | États temporaires d’interface et de navigation. |
-| `localStorage`, clés `ibCANWriter-*` | Modèle JSON `Stage`, élément `Current` et état persistant d’édition du Writer. |
-| `sessionStorage`, clés `ibCANWriter-*` | État temporaire du Writer, par exemple piles d’annulation et positions de fenêtres. |
-| IndexedDB `ibCANWriter-Files` | Fichiers et images associés au stage en cours d’édition. |
+| `localStorage`, clés `ibLANWriter-*` | Modèle JSON `Stage`, élément `Current` et état persistant d’édition du Writer. |
+| `sessionStorage`, clés `ibLANWriter-*` | État temporaire du Writer, par exemple piles d’annulation et positions de fenêtres. |
+| IndexedDB `ibLANWriter-Files` | Fichiers et images associés au stage en cours d’édition. |
 
-Les fonctions d’export/import du lecteur portent sur les données `ibCAN-*` et n’incluent pas les états `sessionStorage`. Si le navigateur interdit le stockage local, les fonctions qui en dépendent sont désactivées et un avertissement est affiché.
+Les fonctions d’export/import du lecteur portent sur les données `ibLAN-*` et n’incluent pas les états `sessionStorage`. Si le navigateur interdit le stockage local, les fonctions qui en dépendent sont désactivées et un avertissement est affiché.
 
 ### 6.5 Aide
 
@@ -229,7 +229,7 @@ La page imprimable utilise `themes/print.html`, `docs/assets/print.css` et `docs
 
 Les informations d’édition du document sont calculées à partir des fichiers Markdown du stage. `hooks/tools.py` tente de récupérer les métadonnées du dernier commit via l’API GitHub en environnement Actions, puis utilise Git local pour le build local.
 
-## 8. ibCANWriter et échanges de stages
+## 8. ibLANWriter et échanges de stages
 
 ### 8.1 Modèle JSON
 
@@ -277,7 +277,7 @@ Le format JSON sert d’échange entre les interfaces, mais les fichiers Markdow
 
 Le workflow `.github/workflows/import-stage.yml` se déclenche sur un push vers `main` ou `travail` qui ajoute ou modifie un fichier `writer/**/*.zip`. Il exécute `writer/import.py`, puis ajoute et committe les fichiers générés sous `docs/`. Le push de ces changements déclenche ensuite le workflow de publication.
 
-En local, `start-ibCAN.ps1` :
+En local, `start-ibLAN.ps1` :
 
 1. crée et active `.venv` si nécessaire, puis installe `requirements.txt` ;
 2. exécute `writer/import.py` ;

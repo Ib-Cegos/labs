@@ -35,7 +35,7 @@ Le bouton <span class="ibActionButton ibSettingsButton">⚙ Paramètres</span> o
     (Si certaines variables personnelles ne sont pas encore renseignées, une pastille de notification apparaît sur le bouton <span class="ibActionButton ibSettingsButton ibNotification">⚙ Paramètres</span>.)
 - de **personnaliser l'affichage** :
     - En modifiant la *taille du texte*, le contenu affiché à l'écran est dynamiquement modifié.
-    - En sélectionnant le *thème* graphique de ibCAN.  
+    - En sélectionnant le *thème* graphique de ibLAN.  
     Les modifications sont appliquées immédiatement et conservées dans votre navigateur pour les prochaines visites.
 - d'**exporter vos données** : toutes vos informations personnelles (notes, variables, progression et préférences) sont stockées localement dans votre navigateur.  
     En cliquant sur le bouton <span class="ibExportButton ibSettingsAction">💾 Exporter mes données</span> vous pouvez sauvegarder un fichier *.json* contenant toutes ces informations.

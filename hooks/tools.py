@@ -11,7 +11,7 @@ from pathlib import Path
 REGEX_EXERCICE = re.compile( r"a(\d+)e(\d+)\.md$", re.IGNORECASE )
 REGEX_SOMMAIRE = re.compile( r"\{\{\s*sommaire\s*\(\s*\)\s*\}\}", re.IGNORECASE )
 YAML_ERRORS = []
-IBCAN_PAGE_BREAK_PREFIX = "IBCAN_PAGE_BREAK"
+IBLAN_PAGE_BREAK_PREFIX = "IBLAN_PAGE_BREAK"
 REGEX_VARIABLE = re.compile( r"\[([A-Za-z0-9_]+)\]")
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp", ".svg", ".bmp", ".gif")
 
@@ -217,7 +217,7 @@ def formater_exercice_pour_export( contenu, fichier_exercice, numero_atelier, ti
             f"# Atelier {numero_atelier} - {titre_atelier}\n\n"
             f"## Exercice {numero_exercice} - {titre_exercice}\n\n" )
     return (
-    f"<!-- {IBCAN_PAGE_BREAK_PREFIX}|a{numero_atelier}e{numero_exercice} -->"
+    f"<!-- {IBLAN_PAGE_BREAK_PREFIX}|a{numero_atelier}e{numero_exercice} -->"
     f"{titres}"
     f'<div class="ibPrintNotes" '
     f'data-exercise="a{numero_atelier}e{numero_exercice}" hidden></div>\n\n'
@@ -326,7 +326,7 @@ def typography(text: str) -> str:
     typographiques dans le contenu HTML généré.
     Important :
     - Ne pas traiter le HTML complet avec des replace() globaux.
-    - Les marqueurs techniques (ex: <!-- IBCAN_PAGE_BREAK -->)
+    - Les marqueurs techniques (ex: <!-- IBLAN_PAGE_BREAK -->)
       ne doivent pas être modifiés.
     """
     protected = []

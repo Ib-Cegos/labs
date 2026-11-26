@@ -15,4 +15,4 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Premier lancement : .\start-ibCAN.ps1
+Premier lancement : .\start-ibLAN.ps1

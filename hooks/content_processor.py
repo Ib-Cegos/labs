@@ -4,7 +4,7 @@ import markdown
 from pathlib import Path
 import tools
 
-IB_PREFIX = "ibCAN-"
+IB_PREFIX = "ibLAN-"
 PAGES_SANS_ENRICHISSEMENTS_INTERACTIFS = {"guide-redacteur.md","writer/help.md"}
 
 COPY_BUTTON_SVG = """
@@ -269,7 +269,7 @@ def construire_panneau_parametres(meta):
                 <select id="ibTheme" class="ibDisplayInput">
                     {options}
                 </select>
-                <div class="ibVariableHelp">Modifie l'apparence d'affichage de ibCAN.</div>
+                <div class="ibVariableHelp">Modifie l'apparence d'affichage de ibLAN.</div>
             </div>
         </div>
         <div class="ibSettingsSection">

@@ -2,4 +2,4 @@
 {{ liste_stages() }}
 
 - [Guide express de l’animateur](guide-animateur.md)
-- [Guide du rédacteur ibCAN](guide-redacteur.md)
+- [Guide du rédacteur ibLAN](guide-redacteur.md)

@@ -28,7 +28,7 @@ jobs:
           python writer/import.py
       - name: Commit generated markdown
         run: |
-          git config user.name "ibCAN Import Bot"
+          git config user.name "ibLAN Import Bot"
           git config user.email "actions@github.com"
           git add docs/ writer/
           if git diff --cached --quiet; then

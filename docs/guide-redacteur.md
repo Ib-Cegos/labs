@@ -1,8 +1,8 @@
-# Guide du rédacteur ibCAN
+# Guide du rédacteur ibLAN
 
-## ibCAN du point de vue du rédacteur
+## ibLAN du point de vue du rédacteur
 
-ibCAN (Cahier d'Ateliers Numériques) est une plateforme permettant de publier des ateliers de formation stockés en Markdown.
+ibLAN (Livret d'Ateliers Numériques) est une plateforme permettant de publier des ateliers de formation stockés en Markdown.
 L'objectif est de permettre à un rédacteur de se concentrer sur la qualité pédagogique du contenu sans avoir à se préoccuper :
 
 - du HTML
@@ -12,21 +12,21 @@ L'objectif est de permettre à un rédacteur de se concentrer sur la qualité p�
 - du suivi de progression du lecteur
 - de l'impression de l'ensemble des exercices.
 
-Le moteur ibCAN enrichit automatiquement les contenus pour produire une expérience de lecture interactive, cohérente et agréable.
+Le moteur ibLAN enrichit automatiquement les contenus pour produire une expérience de lecture interactive, cohérente et agréable.
 
 ## À qui s’adresse ce guide ?
 
-Ce guide accompagne les formateurs et rédacteurs qui utilisent ibCANWriter pour créer ou modifier un stage. Il explique les principales zones de l’éditeur, le format attendu pour organiser les ateliers et exercices, et la manière dont le moteur ibCAN interprète le Markdown.
+Ce guide accompagne les formateurs et rédacteurs qui utilisent ibLANWriter pour créer ou modifier un stage. Il explique les principales zones de l’éditeur, le format attendu pour organiser les ateliers et exercices, et la manière dont le moteur ibLAN interprète le Markdown.
 
-Le Writer aide à produire le contenu, mais la prévisualisation n’est pas une reproduction parfaite du site publié. Vérifiez toujours le rendu du stage dans ibCAN après publication.
+Le Writer aide à produire le contenu, mais la prévisualisation n’est pas une reproduction parfaite du site publié. Vérifiez toujours le rendu du stage dans ibLAN après publication.
 
 ## 1. Ouvrir ou créer un stage
 
-Depuis le catalogue ibCAN :
+Depuis le catalogue ibLAN :
 
 - **Nouveau stage** ouvre un stage vierge dans le Writer.
 - **Modifier** ouvre dans le Writer l’archive du stage correspondant.
-- **Modifier un stage** permet de choisir un fichier ZIP ibCAN enregistré sur votre ordinateur.
+- **Modifier un stage** permet de choisir un fichier ZIP ibLAN enregistré sur votre ordinateur.
 
 Le Writer est une application web : pendant l’édition, le modèle du stage et ses ressources sont conservés dans le stockage de votre navigateur, de manière indépendante de la version publiée. Exportez régulièrement une archive ZIP sur votre ordinateur.
 
@@ -76,7 +76,7 @@ L’entrée **Introduction** a pour objectif de présenter le contexte, les obje
 
 Le premier titre de niveau 1 (`#`) est le titre du stage. Dans le Writer, ce titre est géré par le champ **Titre**. Inutile, donc, de le dupliquer dans le texte de l’introduction.
 
-Le bouton **+ Sommaire** insère le marqueur `{{ sommaire() }}` à la position du curseur. Dans le site publié, ibCAN le remplace par la liste des ateliers et exercices. Placez-le là où le sommaire doit apparaître (par exemple entre la présentation du stage et des considérations plus annexes).
+Le bouton **+ Sommaire** insère le marqueur `{{ sommaire() }}` à la position du curseur. Dans le site publié, ibLAN le remplace par la liste des ateliers et exercices. Placez-le là où le sommaire doit apparaître (par exemple entre la présentation du stage et des considérations plus annexes).
 
 > L'entrée **Introduction** n'est pas affichée pour un *stage autonome* qui ne contient qu'un atelier et qu'un seul exercice.
 
@@ -98,8 +98,8 @@ Chaque exercice doit proposer un objectif clair et une suite d’actions réalis
 
 - le titre d’atelier est partagé par les exercices d'un même atelier ;
 - le titre d’exercice apparaît dans la navigation, les sommaires et en-tête de page d'exercice avec le titre de l'atelier;
-- la durée estimée (optionnelle) est exprimée en minutes et sera affichée par ibCAN.
-- Si les manipulations que vous proposez ne contiennent qu'un seul niveau de découpage, préférez faire un découpage de plusieurs ateliers contenant chacun un seul exercice (plutôt qu'un atelier regroupant tous les exercices) pour un meilleur rendu dans ibCAN.
+- la durée estimée (optionnelle) est exprimée en minutes et sera affichée par ibLAN.
+- Si les manipulations que vous proposez ne contiennent qu'un seul niveau de découpage, préférez faire un découpage de plusieurs ateliers contenant chacun un seul exercice (plutôt qu'un atelier regroupant tous les exercices) pour un meilleur rendu dans ibLAN.
 
 L’ordre des entrées dans la navigation est l’ordre pédagogique.
 
@@ -127,7 +127,7 @@ Expliquez brièvement ce qui doit être prêt avant de commencer.
 Ajoutez ici les précisions nécessaires.
 ```
 
-Réservez `#` au titre principal géré par le Writer. Le moteur ibCAN ajoute automatiquement les informations d’atelier et d’exercice au titre des pages publiées.
+Réservez `#` au titre principal géré par le Writer. Le moteur ibLAN ajoute automatiquement les informations d’atelier et d’exercice au titre des pages publiées.
 
 ### Mise en forme courante
 
@@ -154,11 +154,11 @@ Get-MgUser -Top 5
 ```
 ````
 
-Dans les pages ibCAN, les blocs de code et les codes intégrés seront accompagnés d’un bouton de copie. N’incluez donc dans un bloc que les caractères que l’apprenant doit réellement recopier.
+Dans les pages ibLAN, les blocs de code et les codes intégrés seront accompagnés d’un bouton de copie. N’incluez donc dans un bloc que les caractères que l’apprenant doit réellement recopier.
 
 ### Notes, astuces et encadrés pédagogiques
 
-ibCAN permet de distinguer plusieurs types d'informations :
+ibLAN permet de distinguer plusieurs types d'informations :
 
 - ℹ️ Note : information complémentaire ou remarque générale.
 - 💡 Astuce : conseil pratique ou gain de temps.
@@ -173,7 +173,7 @@ La syntaxe la plus simple consiste à faire précéder le texte du caractère `>
 
 Cette syntaxe produit une note classique.
 
-ibCAN prend également en charge plusieurs variantes permettant de distinguer la nature de l'information :
+ibLAN prend également en charge plusieurs variantes permettant de distinguer la nature de l'information :
 
 > [!TIP] Conseil pratique ou gain de temps (la ligne commence ici par `> [!TIP]`).
 
@@ -204,7 +204,7 @@ Lors du rendu les séquances de caractères `->` et `=>` seront automatiquement 
 
 ### Étapes et listes
 
-Une liste numérotée de premier niveau dans un exercice est transformée par ibCAN en tâches cochables. La progression de l’exercice est calculée à partir de ces tâches. Une liste à puces (ou une sous-liste numérotée) reste une liste informative et n’alimente pas la progression.
+Une liste numérotée de premier niveau dans un exercice est transformée par ibLAN en tâches cochables. La progression de l’exercice est calculée à partir de ces tâches. Une liste à puces (ou une sous-liste numérotée) reste une liste informative et n’alimente pas la progression.
 
 ```markdown
 1. Ouvrir le portail d’administration.
@@ -322,9 +322,9 @@ iex ([Text.Encoding]::UTF8.GetString((Invoke-WebRequest '[resourcesUrl]/MonScrip
 
 (il pourra être pertinent de rappeler d'éviter de lancer un script téléchargé sans l’avoir vérifié et de se conformer aux règles de production de chaque organisation...)
 
-## 7. Ce que le moteur ibCAN ajoute automatiquement
+## 7. Ce que le moteur ibLAN ajoute automatiquement
 
-À partir du Markdown et des métadonnées, ibCAN construit notamment :
+À partir du Markdown et des métadonnées, ibLAN construit notamment :
 
 - la navigation entre ateliers et exercices ;
 - le sommaire du stage et les sommaires d’impression ;
@@ -350,7 +350,7 @@ L’aperçu Writer rend le Markdown en direct avec un autre moteur que celui uti
 4. que les liens, images, fichiers joints et variables fonctionnent ;
 5. que l’impression reste lisible.
 
-Les sources de publication sont les fichiers Markdown et les ressources du stage. Le writer et son sytème d'export ZIP ne sont qu'un moyen de faciliter la rédaction/la modification des ateliers sur ibCAN.
+Les sources de publication sont les fichiers Markdown et les ressources du stage. Le writer et son sytème d'export ZIP ne sont qu'un moyen de faciliter la rédaction/la modification des ateliers sur ibLAN.
 
 ## 9. Enregistrer, reprendre et transmettre
 
@@ -361,7 +361,7 @@ Les sources de publication sont les fichiers Markdown et les ressources du stage
 
 3. Pour reprendre plus tard, utilisez **Modifier un stage** depuis le catalogue puis sélectionnez ce ZIP.
 4. Pour transmettre une modification, fournissez le ZIP de travail demandé.
-5. Après publication, ouvrez le stage dans ibCAN et faites une dernière vérification visuelle.
+5. Après publication, ouvrez le stage dans ibLAN et faites une dernière vérification visuelle.
 
 Avant l’export, le Writer signale certains oublis possibles : contenu vide, titre manquant, variable non définie ou inutilisée, ressource locale absente ou inutilisée, sommaire manquant dans un stage complet, ou liste/tableau dont l’interprétation Markdown peut être perturbée par l’absence d’une ligne vide avant. Les avertissements associés à une ligne de contenu sont cliquables : ils ouvrent l’introduction ou l’exercice concerné et sélectionnent la ligne. Ces contrôles ne bloquent pas l’export et ne remplacent pas la relecture du stage.
 
@@ -383,4 +383,4 @@ Pour chaque exercice, vérifiez les points suivants :
 
 N'hésitez pas à vous inspirer des contenus déjà publiés sur la plateforme.
 
-> Si vous pensez qu'un élément manque à cette aide ou à un autre endroit de ibCAN, n'hésitez pas à nous le faire savoir. C'est avec votre aide que nous pourrons toujours améliorer cet outil.
+> Si vous pensez qu'un élément manque à cette aide ou à un autre endroit de ibLAN, n'hésitez pas à nous le faire savoir. C'est avec votre aide que nous pourrons toujours améliorer cet outil.

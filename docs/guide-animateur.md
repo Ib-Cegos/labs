@@ -6,7 +6,7 @@
 - **Suivre les étapes** : cliquer sur la case d’une tâche la marque comme faite => les tâches précédentes le sont aussi. La barre verte indique l’avancement (dans le sommaire également).
 - **Adapter et noter** : **⚙ Paramètres** permet de renseigner les variables personnelles et d’adapter l’affichage (la puce rouge sur le bouton paramètres indique que des variables personnelles sont à leur valeur par défaut). **📝 Notes** permet de prendre des notes dans chaque exercice (elles sont visuellement rappelées dans le sommaire par une petite barre jaune).
 - **Fluidifier la saisie** : le bouton de copie placé près d’un extrait copie le texte dans le presse-papier (pour le coller dans une VM ou une commande par exemple).
-- **Imprimer** : Dans la fenêtre **⚙ Paramètres**, le bouton **Préparer l'impression** permet d'afficher tous les exercices du stage ensemble dans le navigateur, permettant l'impression et/ou l'export en PDF du cahier d'ateliers complet.
+- **Imprimer** : Dans la fenêtre **⚙ Paramètres**, le bouton **Préparer l'impression** permet d'afficher tous les exercices du stage ensemble dans le navigateur, permettant l'impression et/ou l'export en PDF du livret d'ateliers complet.
 
 ## À retenir
 

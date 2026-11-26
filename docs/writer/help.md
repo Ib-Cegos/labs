@@ -1,6 +1,6 @@
 # Créer et organiser le stage
 
-ibCANWriter vous permet de créer ou modifier un stage et d’en vérifier le rendu. Vos changements sont enregistrés automatiquement dans ce navigateur.
+ibLANWriter vous permet de créer ou modifier un stage et d’en vérifier le rendu. Vos changements sont enregistrés automatiquement dans ce navigateur.
 
 Renseignez la **Référence**, le **Titre du stage** et, si vous le souhaitez, l’**Auteur**. La référence et le titre sont nécessaires à l’export.
 
@@ -32,7 +32,7 @@ Déplacez la barre par sa poignée 🛠️ ; cliquez sur ✕ pour la fermer.
 
 ### Quelques règles Markdown utiles
 
-ibCAN utilise la syntaxe Markdown standard.
+ibLAN utilise la syntaxe Markdown standard.
 
 - Pour créer un nouveau paragraphe, laissez une ligne vide entre deux blocs de texte.
 - Pour forcer un simple retour à la ligne, terminez la ligne par deux espaces consécutifs.
@@ -103,4 +103,4 @@ Avant l’export, le Writer signale les contenus vides, les titres manquants, le
 
 ## Besoin de plus d’aide ?
 
-Le <a href="../guide-redacteur/" title="Guide du rédacteur ibCAN">Guide du rédacteur ibCAN</a> détaille la rédaction, le Markdown et la publication. Pour le PDF, utilisez l’impression du navigateur et désactivez l’option **En-têtes et pieds de page** si elle est proposée.
+Le <a href="../guide-redacteur/" title="Guide du rédacteur ibLAN">Guide du rédacteur ibLAN</a> détaille la rédaction, le Markdown et la publication. Pour le PDF, utilisez l’impression du navigateur et désactivez l’option **En-têtes et pieds de page** si elle est proposée.

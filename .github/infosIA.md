@@ -1,4 +1,4 @@
-Dans cette session de travail, je vais te demander de m'aider à faire évoluer le projet ibCAN. Ce projet est décrit dans le DAT que je vais te fournir dans cette conversation. Il constitue la référence technique et constitue la source de vérité du projet (architecture, composants, flux Import / Export, Writer, publication, impression, stockage, conventions de développement).
+Dans cette session de travail, je vais te demander de m'aider à faire évoluer le projet ibLAN. Ce projet est décrit dans le DAT que je vais te fournir dans cette conversation. Il constitue la référence technique et constitue la source de vérité du projet (architecture, composants, flux Import / Export, Writer, publication, impression, stockage, conventions de développement).
 
 Les évolutions proposées doivent rester cohérentes avec le DAT et être documentées, dans la foulée, dans ce dernier le cas échéant.
 

@@ -1,5 +1,5 @@
-const IB_PREFIX = "ibCAN-";
-const WRITER_PREFIX = "ibCANWriter-";
+const IB_PREFIX = "ibLAN-";
+const WRITER_PREFIX = "ibLANWriter-";
 const DB_NAME = WRITER_PREFIX + "Files";
 const DB_VERSION = 2;
 const DB_STORE = "files";
@@ -104,7 +104,7 @@ function ibMakeDraggable(element, handleSelector, storageKey = null, excludeSele
 function ibCheckEnvironment() {
     function testStorage() {
         try {
-            const test = "__ibCAN_test__";
+            const test = "__ibLAN_test__";
             localStorage.setItem(test, test);
             localStorage.removeItem(test);
             return true; }
@@ -181,7 +181,7 @@ async function ouvrirStageDepuisZip(source) {
     const stage = JSON.parse(json);
     if (!stage || typeof stage !== "object" || Array.isArray(stage) || !Array.isArray(stage.Ateliers)
         || stage.Ateliers.some(atelier => !atelier || !Array.isArray(atelier.Exercices))) {
-        throw new Error("Le fichier ne contient pas un stage ibCAN valide.");}
+        throw new Error("Le fichier ne contient pas un stage ibLAN valide.");}
     await checkStoredStage();
     await clearWorkspace();
     localStorage.setItem(WRITER_PREFIX + "Stage", json);

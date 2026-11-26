@@ -3,7 +3,7 @@ const commentaires = [];
 while (walker.nextNode()) { commentaires.push(walker.currentNode); }
 commentaires.forEach(commentaire => {
     const valeur = commentaire.nodeValue.trim();
-    if (!valeur.startsWith("IBCAN_PAGE_BREAK")) { return; }
+    if (!valeur.startsWith("IBLAN_PAGE_BREAK")) { return; }
     const saut = document.createElement("div");
     saut.className = "ibPageBreak";
     const morceaux = valeur.split("|");
