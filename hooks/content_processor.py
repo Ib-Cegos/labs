@@ -310,6 +310,10 @@ def construire_navigation_stage(page):
     if len(exercices) <= 1: return ""
     ateliers = tools.charger_structure_stage(dossier_stage)
     html = []
+    readme = dossier_stage / "README.md"
+    if readme.exists():
+        html.append(
+        '<a class="ibNavExercice ibNavIntroduction" href="../"><div class="ibNavExRef">Introduction</div><div class="ibNavExTitre">Présentation du stage</div></a>')
     for numero_atelier in sorted(ateliers.keys()):
         exercices = sorted( ateliers[numero_atelier], key=lambda e: e["numero"] )
         titre_atelier = tools.extraire_titre_atelier(exercices)
