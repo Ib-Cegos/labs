@@ -307,7 +307,6 @@ def construire_navigation_stage(page):
     est_readme = fichier_courant.lower() == "readme.md"
     if not est_readme and not tools.REGEX_EXERCICE.match(fichier_courant):
         return ""
-    if not tools.REGEX_EXERCICE.match(fichier_courant): return ""
     dossier_stage = Path(page.file.abs_src_path).parent
     exercices = list(dossier_stage.glob("a*e*.md"))
     if len(exercices) <= 1: return ""
