@@ -304,16 +304,17 @@ def construire_alerte_yaml(page):
 
 def construire_navigation_stage(page):
     fichier_courant = Path(page.file.src_uri).name
+    est_readme = fichier_courant.lower() == "readme.md"
+    if not est_readme and not tools.REGEX_EXERCICE.match(fichier_courant):
+        return ""
     if not tools.REGEX_EXERCICE.match(fichier_courant): return ""
     dossier_stage = Path(page.file.abs_src_path).parent
     exercices = list(dossier_stage.glob("a*e*.md"))
     if len(exercices) <= 1: return ""
     ateliers = tools.charger_structure_stage(dossier_stage)
     html = []
+    html.append(f'<a class="ibNavExercice ibNavIntroduction{" ibNavCurrent" if est_readme else ""}" href="{"." if est_readme else "../"}"><div class="ibNavExRef">Introduction</div></a>')
     readme = dossier_stage / "README.md"
-    if readme.exists():
-        html.append(
-        '<a class="ibNavExercice ibNavIntroduction" href="../"><div class="ibNavExRef">Introduction</div><div class="ibNavExTitre">Présentation du stage</div></a>')
     for numero_atelier in sorted(ateliers.keys()):
         exercices = sorted( ateliers[numero_atelier], key=lambda e: e["numero"] )
         titre_atelier = tools.extraire_titre_atelier(exercices)
