@@ -305,6 +305,7 @@ def construire_alerte_yaml(page):
 def construire_navigation_stage(page):
     fichier_courant = Path(page.file.src_uri).name
     est_readme = fichier_courant.lower() == "readme.md"
+    urlPrefix = "" if est_readme else "../"
     if not est_readme and not tools.REGEX_EXERCICE.match(fichier_courant):
         return ""
     dossier_stage = Path(page.file.abs_src_path).parent
@@ -327,7 +328,7 @@ def construire_navigation_stage(page):
             stem = exercice["fichier"].rstrip("/")
             courant = " ibNavCurrent" if stem == Path(page.file.src_uri).stem else ""
             titre = tools.titre_atelier_ou_exercice(exercices)
-            html.append( f'<a class="ibNavExercice ibNavAtelierLink{courant}" data-stage="{code_stage}" data-exercice="{stem}" href="../{stem}/"><div class="ibNavExRef">Atelier {numero_atelier}</div><div class="ibNavExTitre">{titre}</div></a>' )
+            html.append( f'<a class="ibNavExercice ibNavAtelierLink{courant}" data-stage="{code_stage}" data-exercice="{stem}" href="{urlPrefix}{stem}/"><div class="ibNavExRef">Atelier {numero_atelier}</div><div class="ibNavExTitre">{titre}</div></a>' )
             continue
         html.append( f'<details class="ibNavAtelier{" ibNavAtelierCurrent" if atelier_courant else ""}" data-stage="{code_stage}" data-atelier="{numero_atelier}" {"open" if atelier_courant else ""}>' )
         html.append( f'<summary class="ibNavAtelierHeader"><div class="ibNavAtelierText"><div class="ibNavAtelierRef">Atelier {numero_atelier}</div><div class="ibNavAtelierTitre">{titre_atelier or ""}</div></div></summary>' )
@@ -340,7 +341,7 @@ def construire_navigation_stage(page):
             " ibNavCurrent"
             if stem == Path(page.file.src_uri).stem
             else "")
-            html.append( f'<a class="ibNavExercice{courant}" data-stage="{code_stage}" data-exercice="{stem}" href="../{stem}/"><div class="ibNavExRef">Exercice {numero_exercice}</div><div class="ibNavExTitre">{titre}</div></a>' )
+            html.append( f'<a class="ibNavExercice{courant}" data-stage="{code_stage}" data-exercice="{stem}" href="{urlPrefix}{stem}/"><div class="ibNavExRef">Exercice {numero_exercice}</div><div class="ibNavExTitre">{titre}</div></a>' )
         html.append('</details>')
     return "".join(html)
 

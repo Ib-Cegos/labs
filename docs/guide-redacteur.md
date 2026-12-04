@@ -204,7 +204,7 @@ Lors du rendu les séquances de caractères `->` et `=>` seront automatiquement 
 
 ### Étapes et listes
 
-Une liste numérotée de premier niveau dans un exercice est transformée par ibLAN en tâches cochables. La progression de l’exercice est calculée à partir de ces tâches. Une liste à puces (ou une sous-liste numérotée) reste une liste informative et n’alimente pas la progression.
+Une liste numérotée de premier niveau dans un exercice est transformée par ibLAN en tâches cochables.
 
 ```markdown
 1. Ouvrir le portail d’administration.
@@ -219,6 +219,29 @@ Construisez donc votre numérotation pour faciliter aux lecteurs le suivi des ac
 ```
 
 Écrivez une action par étape, commencez par un verbe (essayer de maintenir une cohérence syntaxique au long de votre document, évitez de faire des aller-retour entre l'impératif à l'infinitif) et donnez assez de contexte pour que le lecteur sache quoi faire et quel résultat vérifier. Les listes imbriquées ne constituent pas un moyen fiable d’ajouter des tâches de progression : essayez de garder les tâches à un seul niveau et placez les précisions sous forme de paragraphes ou de puces séparées.
+
+> Vous pouvez inclure du contenu dans une étape numérotée (explications, sous-liste, bloc de code, etc.). Ajoutez simplement quatre espaces en début de ligne :  
+> 
+> ```markdown
+> 1. Ouvrir PowerShell.
+> 
+>     Vérifiez que la fenêtre est ouverte avec les droits attendus.
+>
+> 2. Exécuter la commande suivante :
+>
+>     ```powershell
+>     Get-Date
+>     ```
+> 
+3. Vérifier le résultat obtenu.
+> 
+>     - La commande s'exécute sans erreur.
+>     - La date et l'heure s'affichent.
+> ```
+>
+> La progression de l’exercice est calculée à partir des tâches. Une liste à puces (ou une sous-liste numérotée) reste une liste informative et n’alimente pas la progression de l'exercice.
+
+
 
 ### Liens internes et externes
 
